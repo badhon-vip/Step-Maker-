@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BadonMods Step Maker</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            /* New Animated Gradient Background */
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Floating particles animation */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Custom card with gradient border */
+        .premium-card-wrapper {
+            /* New Animated Gradient Border */
+            background: linear-gradient(145deg, #e94560, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 300% 300%;
+            padding: 3px;
+            border-radius: 24px;
+            animation: border-animation 10s ease infinite;
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.3);
+        }
+
+        .premium-card {
+            background-color: #0f0e17; /* Dark background */
+            border-radius: 22px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom focus styles for inputs */
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.4);
+            border-color: #e94560;
+        }
+
+        /* Animation for results */
+        .result-item {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes border-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes text-glow-pink {
+            0%, 100% { text-shadow: 0 0 8px rgba(233, 69, 96, 0.6), 0 0 20px rgba(233, 69, 96, 0.4); }
+            50% { text-shadow: 0 0 12px rgba(233, 69, 96, 0.8), 0 0 30px rgba(233, 69, 96, 0.6); }
+        }
+
+        @keyframes text-glow-yellow {
+            0%, 100% { text-shadow: 0 0 10px rgba(254, 202, 87, 0.5); }
+            50% { text-shadow: 0 0 15px rgba(254, 202, 87, 0.7); }
+        }
+
+        .animate-text-glow-pink {
+            animation: text-glow-pink 4s ease-in-out infinite;
+        }
+        
+        .animate-text-glow-yellow {
+            animation: text-glow-yellow 4s ease-in-out infinite;
+        }
+        
+        /* Button hover effects */
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .btn-hover:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-hover:hover:before {
+            left: 100%;
+        }
+        
+        /* Pulse animation for channel name */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <main class="min-h-screen flex items-center justify-center p-4">
+        <div class="premium-card-wrapper shadow-2xl">
+            <div class="premium-card p-6 md:p-8">
+                
+                <!-- New Header Banner -->
+                <div class="text-center mb-8 pb-4 border-b-2 border-slate-600/50">
+                    <h2 class="animate-text-glow-pink text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-red-400 pulse-animation" style="font-family: 'Georgia', serif;">
+                        Badon Vip Mods
+                    </h2>
+                    <p class="animate-text-glow-yellow text-sm text-yellow-300 tracking-widest mt-2" style="font-family: 'Georgia', serif;">
+                        সেরা স্টেপ মেকার টুল
+                    </p>
+                </div>
+
+                <h1 class="text-2xl md:text-3xl font-bold text-center text-slate-100 mb-6">
+                    স্টেপ মেকার ক্যালকুলেটর
+                </h1>
+                
+                <!-- Input Form -->
+                <div class="space-y-5">
+                    <div>
+                        <label for="balance" class="block text-sm font-medium text-slate-300 mb-1">মোট টাকা (৳)</label>
+                        <input type="number" id="balance" class="form-input w-full px-4 py-3 bg-slate-700/50 border-2 border-slate-600 rounded-lg text-white transition duration-300" placeholder="_._._._._" value="300" min="1">
+                        <div id="balanceError" class="text-red-500 text-xs mt-1 h-4"></div>
+                    </div>
+                    
+                    <div>
+                        <label for="steps" class="block text-sm font-medium text-slate-300 mb-1">স্টেপ সংখ্যা</label>
+                        <input type="number" id="steps" class="form-input w-full px-4 py-3 bg-slate-700/50 border-2 border-slate-600 rounded-lg text-white transition duration-300" placeholder="_" value="5" min="1">
+                        <div id="stepsError" class="text-red-500 text-xs mt-1 h-4"></div>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <button onclick="calculateSteps()" class="btn-hover w-full bg-gradient-to-r from-pink-500 to-red-500 text-white font-bold py-3 px-4 rounded-lg mt-6 shadow-lg hover:shadow-pink-500/40 transform hover:-translate-y-0.5 transition-all duration-300">
+                    স্টেপ তৈরি করুন
+                </button>
+                
+                <!-- Results Section -->
+                <div id="results" class="mt-8" style="display: none;">
+                    <h2 class="text-xl font-semibold text-slate-200 border-b-2 border-slate-700 pb-2 mb-4">
+                        ফলাফল
+                    </h2>
+                    <div id="stepResults" class="space-y-2">
+                        <!-- Step results will be injected here -->
+                    </div>
+                    <div id="totalUsed" class="text-lg font-bold text-green-400 mt-5 pt-3 border-t-2 border-dashed border-slate-600">
+                        <!-- Total will be injected here -->
+                    </div>
+                    <!-- Download Button Container -->
+                    <div id="downloadContainer" class="mt-6">
+                         <button onclick="downloadResults()" class="btn-hover w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all duration-300">
+                            <i class="fas fa-download"></i>
+                            <span>ফলাফল ডাউনলোড করুন (.txt)</span>
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- Telegram Buttons Section -->
+                <div class="mt-8 pt-6 border-t border-slate-700">
+                    <h3 class="text-center text-slate-400 font-semibold mb-4">আমাদের সাথে যুক্ত হন</h3>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <!-- Telegram Channel Button -->
+                        <a href="https://t.me/+-E98FQKYi5AxMGFl" target="_blank" class="btn-hover group flex-1 flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-cyan-500/50 transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-telegram-plane group-hover:scale-110 transition-transform"></i>
+                            <span class="tracking-wide">চ্যানেলে যোগ দিন</span>
+                        </a>
+                        <!-- Contact Admin Button -->
+                        <a href="t.me/TraderBadon" target="_blank" class="btn-hover group flex-1 flex items-center justify-center gap-2.5 bg-gradient-to-r from-slate-600 to-gray-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-gray-700/50 transform hover:-translate-y-1 transition-all duration-300">
+                             <i class="fas fa-user-circle group-hover:scale-110 transition-transform"></i>
+                            <span class="tracking-wide">অ্যাডমিনের সাথে যোগাযোগ</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+    </main>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random color
+                const colors = ['#e94560', '#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3'];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random shape
+                particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                // Random animation duration
+                particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Store step values globally to be accessible by the download function
+        let calculatedStepValues = [];
+
+        function calculateSteps() {
+            // Clear previous errors
+            document.getElementById('balanceError').textContent = '';
+            document.getElementById('stepsError').textContent = '';
+            
+            const balanceInput = document.getElementById('balance');
+            const stepsInput = document.getElementById('steps');
+            
+            const balance = parseFloat(balanceInput.value);
+            const steps = parseInt(stepsInput.value);
+            
+            // --- Validation ---
+            let isValid = true;
+            if (isNaN(balance) || balance <= 0) {
+                document.getElementById('balanceError').textContent = 'অনুগ্রহ করে সঠিক পরিমাণ লিখুন।';
+                balanceInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                 balanceInput.classList.remove('border-red-500');
+            }
+
+            if (isNaN(steps) || steps <= 0) {
+                document.getElementById('stepsError').textContent = 'অনুগ্রহ করে সঠিক স্টেপ সংখ্যা লিখুন।';
+                stepsInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                stepsInput.classList.remove('border-red-500');
+            }
+
+            if (!isValid) {
+                document.getElementById('results').style.display = 'none';
+                return;
+            };
+            
+            // --- Calculation ---
+            const denominator = Math.pow(2, steps) - 1;
+            const firstStep = balance / denominator;
+            
+            let stepValues = [];
+            let currentStepValue = firstStep;
+            let totalCalculated = 0;
+            
+            for (let i = 0; i < steps; i++) {
+                const roundedValue = parseFloat(currentStepValue.toFixed(2));
+                stepValues.push(roundedValue);
+                totalCalculated += roundedValue;
+                currentStepValue *= 2;
+            }
+            
+            const roundingDifference = balance - totalCalculated;
+            stepValues[steps - 1] = parseFloat((stepValues[steps - 1] + roundingDifference).toFixed(2));
+            
+            // Store for download
+            calculatedStepValues = [...stepValues];
+
+            // --- Display Results ---
+            const stepResultsDiv = document.getElementById('stepResults');
+            const resultsContainer = document.getElementById('results');
+            
+            stepResultsDiv.innerHTML = '';
+            
+            calculatedStepValues.forEach((value, index) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'result-item flex justify-between items-center bg-slate-700/60 p-3 rounded-md';
+                stepDiv.style.animationDelay = `${index * 100}ms`;
+                
+                stepDiv.innerHTML = `
+                    <span class="text-slate-300 font-medium">স্টেপ ${index + 1}</span>
+                    <span class="font-bold text-pink-400">${value.toFixed(2)} ৳</span>
+                `;
+                stepResultsDiv.appendChild(stepDiv);
+            });
+            
+            document.getElementById('totalUsed').textContent = `মোট ব্যবহৃত: ${balance.toFixed(2)} ৳`;
+            resultsContainer.style.display = 'block';
+        }
+
+        function downloadResults() {
+            if (calculatedStepValues.length === 0) {
+                alert("প্রথমে স্টেপ তৈরি করুন!");
+                return;
+            }
+
+            const balance = parseFloat(document.getElementById('balance').value);
+            const steps = parseInt(document.getElementById('steps').value);
+
+            // --- Create Text Content ---
+            let fileContent = "BadonMods Vip\n";
+            fileContent += "=================================\n\n";
+            fileContent += `মোট টাকা: ${balance.toFixed(2)} ৳\n`;
+            fileContent += `স্টেপ সংখ্যা: ${steps}\n`;
+            fileContent += "---------------------------------\n\n";
+
+            calculatedStepValues.forEach((value, index) => {
+                fileContent += `স্টেপ ${index + 1}: ${value.toFixed(2)} ৳\n`;
+            });
+
+            fileContent += "\n---------------------------------\n";
+            fileContent += `মোট ব্যবহৃত: ${balance.toFixed(2)} ৳\n`;
+
+            // --- Create and Trigger Download ---
+            const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            
+            a.href = url;
+            a.download = 'BadonMods_Step_Maker.txt';
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Initialize particles on page load
+        window.onload = function() {
+            createParticles();
+            calculateSteps();
+        };
+    </script>
+
+</body>
+</html>
